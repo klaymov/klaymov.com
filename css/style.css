@@ -392,10 +392,19 @@ section:not(.hero) {
     text-align: center;
 }
 
-.project-card {
-    max-width: 600px;
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 900px;
     margin: 0 auto;
-    padding: 48px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 40px;
     background: var(--card-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -411,6 +420,10 @@ section:not(.hero) {
     box-shadow: 0 0 30px rgba(200, 64, 233, 0.06);
 }
 
+.project-card--wide {
+    grid-column: 1 / -1;
+}
+
 .project-name {
     font-size: 2rem;
     font-weight: 700;
@@ -422,7 +435,12 @@ section:not(.hero) {
     color: var(--text-secondary);
     font-size: 1.05rem;
     line-height: 1.7;
+    max-width: 520px;
     margin-bottom: 28px;
+}
+
+.project-card .pill-btn {
+    margin-top: auto;
 }
 
 /* ===== Stack ===== */
@@ -631,6 +649,10 @@ section:not(.hero) {
 
     .about-text {
         font-size: 1.25rem;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
     }
 
     .project-card {

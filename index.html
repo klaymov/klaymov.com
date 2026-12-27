@@ -4,196 +4,243 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="klaymov is a full-stack Python developer from Vinnytsia, Ukraine, building backend services and Telegram bots.">
+    <meta name="theme-color" content="#0f1011">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <title>klaymov | Developer Portfolio</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/style.css?v=3.1">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" href="fonts/newsreader-300.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/newsreader-300-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css?v=4.0">
 </head>
 
 <body>
 
+    <!-- Icon sprite -->
+    <svg width="0" height="0" class="sprite" aria-hidden="true">
+        <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25">
+            <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+            <path d="M4.5 3v10l8-5z" />
+        </symbol>
+        <symbol id="i-photo" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+            <path d="M2 3h12v10H2zM2 11l3.5-3.5L9 11l2-2 3 3" />
+            <circle cx="10.5" cy="6" r="1" />
+        </symbol>
+        <symbol id="i-music" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+            <path d="M6 12V3.5l7-1.5v8.5" />
+            <circle cx="4.25" cy="12" r="1.75" />
+            <circle cx="11.25" cy="10.5" r="1.75" />
+        </symbol>
+    </svg>
+
+    <a href="#main" class="skip-link">Skip to content</a>
+
     <!-- Header -->
     <header class="site-header">
-        <nav class="nav-bar">
-            <a href="#" class="nav-logo">klaymov</a>
-            <div class="nav-links">
+        <nav class="nav-bar" aria-label="Main">
+            <a href="#top" class="nav-logo">klaymov</a>
+            <div class="nav-links" id="nav-links">
                 <a href="#about">About</a>
                 <a href="#project">Projects</a>
                 <a href="#stack">Stack</a>
                 <a href="#journey">Journey</a>
             </div>
-            <a href="https://t.me/klaymov" target="_blank" class="nav-cta">
-                <span class="nav-cta-icon">→</span>
-                Contact me
+            <a href="https://t.me/klaymov" target="_blank" rel="noopener" class="btn btn--primary nav-cta">
+                Contact me <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
             </a>
-            <button class="burger" aria-label="Toggle menu">
-                <span></span>
+            <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
                 <span></span>
                 <span></span>
             </button>
         </nav>
     </header>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu">
-        <div class="mobile-menu-links">
-            <a href="#about">About</a>
-            <a href="#project">Projects</a>
-            <a href="#stack">Stack</a>
-            <a href="#journey">Journey</a>
-        </div>
-    </div>
+    <main id="main">
 
-    <!-- Hero -->
-    <section class="hero">
-        <h1 class="hero-name">klaymov</h1>
-        <p class="hero-role">Full-stack Developer</p>
-        <p class="hero-location">Vinnytsia, Ukraine</p>
-        <div class="hero-links">
-            <a href="https://t.me/klaymov" target="_blank" class="pill-btn">
-                <i class="fab fa-telegram"></i> Telegram
-            </a>
-            <a href="https://github.com/klaymov" target="_blank" class="pill-btn">
-                <i class="fab fa-github"></i> GitHub
-            </a>
-        </div>
-        <p class="hero-email">hi@klaymov.com</p>
-    </section>
+        <!-- Hero -->
+        <section class="hero" id="top">
+            <picture class="hero-sky">
+                <source media="(max-width: 700px)" srcset="img/sky-mobile.webp">
+                <img src="img/sky.webp" alt="" width="2400" height="1350" fetchpriority="high">
+            </picture>
+            <div class="hero-content">
+                <h1 class="display"><em>Bots</em> and backends used by millions</h1>
+                <p class="hero-sub">I'm Serhii, also known as klaymov. <span class="nowrap">Full-stack</span> developer from Vinnytsia, Ukraine.</p>
 
-    <!-- About -->
-    <section id="about" class="about reveal">
-        <h2 class="section-title">About</h2>
-        <p class="about-text">I'm Serhii, a 20-year-old full-stack Python developer with 3+ years of experience
-            building production-ready code for backend services and Telegram bots used by millions.
-            During this time, I've completed 100+ projects and built 30+ Telegram bots.</p>
-    </section>
+                <form class="prompt" action="https://t.me/klaymov" method="get" target="_blank">
+                    <label class="visually-hidden" for="prompt-input">Your message to klaymov</label>
+                    <input id="prompt-input" class="prompt-input" type="text" name="text" autocomplete="off"
+                        maxlength="1000" placeholder="I need a Telegram bot that…">
+                    <button class="prompt-send" type="submit" aria-label="Continue in Telegram">
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                    </button>
+                </form>
+                <p class="mono prompt-note">Opens a chat with me in Telegram</p>
+            </div>
+        </section>
 
-    <!-- Projects -->
-    <section id="project" class="project reveal">
-        <h2 class="section-title">Projects</h2>
-        <div class="project-grid">
-            <div class="project-card project-card--wide">
-                <h3 class="project-name">Quicks</h3>
-                <p class="project-desc">Search and download videos, photos, or music from TikTok, Instagram, YT Music,
-                    and other platforms in one click!</p>
-                <a href="https://t.me/quicksbot" target="_blank" class="pill-btn pill-btn--accent">
-                    Open in Telegram →
+        <!-- About -->
+        <section id="about" class="section about">
+            <h2 class="visually-hidden">About</h2>
+            <p class="statement">I'm 20, and I write <em class="nowrap">production-ready</em> Python for backend services and
+                Telegram bots.</p>
+            <dl class="stats">
+                <div>
+                    <dt>Years of experience</dt>
+                    <dd>3+</dd>
+                </div>
+                <div>
+                    <dt>Projects completed</dt>
+                    <dd>100+</dd>
+                </div>
+                <div>
+                    <dt>Telegram bots built</dt>
+                    <dd>30+</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- Projects -->
+        <section id="project" class="section">
+            <h2 class="display display--sm"><em>Live</em> projects</h2>
+            <div class="tiles">
+
+                <article class="tile tile--iris">
+                    <h3 class="heading">Quicks</h3>
+                    <p>Search and download videos, photos, or music from TikTok, Instagram, YT Music, and other
+                        platforms in one click.</p>
+                    <div class="scene" aria-hidden="true">
+                        <div class="quicks-link">tiktok.com/@…</div>
+                        <ul class="quicks-files">
+                            <li><svg class="icon"><use href="#i-play" /></svg>Video</li>
+                            <li><svg class="icon"><use href="#i-photo" /></svg>Photo</li>
+                            <li><svg class="icon"><use href="#i-music" /></svg>Music</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/quicksbot" target="_blank" rel="noopener" class="btn btn--dark"
+                        aria-label="Open Quicks in Telegram">
+                        Open in Telegram <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                    </a>
+                </article>
+
+                <article class="tile tile--orchid">
+                    <h3 class="heading">Voxu</h3>
+                    <p>Turns any video into a Telegram video message, transcribes voice messages to text, and sends
+                        voice memes inline in any chat.</p>
+                    <div class="scene" aria-hidden="true">
+                        <div class="voxu-round">
+                            <svg class="voxu-ring" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="49" />
+                            </svg>
+                            <svg class="voxu-wave" viewBox="0 0 100 40">
+                                <path d="M2 17v6M10 13v14M18 8v24M26 15v10M34 4v32M42 11v18M50 2v36M58 9v22M66 14v12M74 6v28M82 12v16M90 16v8M98 18v4" />
+                            </svg>
+                        </div>
+                    </div>
+                    <a href="https://t.me/voxubot" target="_blank" rel="noopener" class="btn btn--dark"
+                        aria-label="Open Voxu in Telegram">
+                        Open in Telegram <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                    </a>
+                </article>
+
+                <article class="tile tile--periwinkle">
+                    <h3 class="heading">Crypto Live Rates</h3>
+                    <p>Telegram stickers with live BTC, ETH, GRAM, and other crypto rates, updated every 2 minutes.
+                        Share the current price in any chat.</p>
+                    <div class="scene" aria-hidden="true">
+                        <ul class="rates">
+                            <li>BTC<svg viewBox="0 0 120 32" preserveAspectRatio="none"><path d="M0 26l10-4 9 3 11-9 10 4 9-7 11 3 10-8 10 5 10-6 11 3 9-7 10 2" /></svg></li>
+                            <li>ETH<svg viewBox="0 0 120 32" preserveAspectRatio="none"><path d="M0 12l9 5 11-7 10 9 10 3 10-9 9 4 11-8 10 7 10-3 10-8 10 5 10-5" /></svg></li>
+                            <li>GRAM<svg viewBox="0 0 120 32" preserveAspectRatio="none"><path d="M0 22l12 3 9-6 9 5 11-12 9 5 10 4 11-10 9 2 10-6 10 8 10-6 10-4" /></svg></li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/addstickers/crypto_rates_by_LiveStickBot" target="_blank" rel="noopener"
+                        class="btn btn--dark" aria-label="Add Crypto Live Rates stickers">
+                        Add stickers <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Stack -->
+        <section id="stack" class="band">
+            <div class="section">
+                <h2 class="display display--sm">Working <em>stack</em></h2>
+                <dl class="stack-list">
+                    <div>
+                        <dt class="mono">Backend</dt>
+                        <dd>Python, FastAPI, Django</dd>
+                    </div>
+                    <div>
+                        <dt class="mono">Frontend</dt>
+                        <dd>React, Next.js, Vite, Tailwind CSS</dd>
+                    </div>
+                    <div>
+                        <dt class="mono">AI / LLM</dt>
+                        <dd>OpenAI, Claude, Gemini, Qwen</dd>
+                    </div>
+                    <div>
+                        <dt class="mono">Telegram</dt>
+                        <dd>Aiogram, TDLib, MTProto, Mini Apps</dd>
+                    </div>
+                    <div>
+                        <dt class="mono">Data</dt>
+                        <dd>MongoDB, Redis, PostgreSQL</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Journey -->
+        <section id="journey" class="section">
+            <h2 class="display display--sm">The journey <em>so far</em></h2>
+            <ol class="journey">
+                <li>
+                    <h3 class="heading">2026</h3>
+                    <p>Developing my own bots and projects that generate significant revenue.</p>
+                </li>
+                <li>
+                    <h3 class="heading">2025</h3>
+                    <p>Built custom APIs with full authentication and detailed documentation.</p>
+                </li>
+                <li>
+                    <h3 class="heading">2024</h3>
+                    <p>Created and launched several Telegram bots handling over a thousand requests daily.</p>
+                </li>
+                <li>
+                    <h3 class="heading">2023</h3>
+                    <p>Mastered the full Python stack: backend, APIs, databases, and deployment.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section contact">
+            <h2 class="display">Have a project <em>in mind?</em></h2>
+            <div class="contact-actions">
+                <a href="https://t.me/klaymov" target="_blank" rel="noopener" class="btn btn--primary">
+                    Message me on Telegram <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
                 </a>
+                <a href="mailto:hi@klaymov.com" class="btn btn--ghost">hi@klaymov.com</a>
             </div>
-            <div class="project-card">
-                <h3 class="project-name">Voxu</h3>
-                <p class="project-desc">Turns any video into a Telegram video message, transcribes voice messages to text,
-                    and sends voice memes inline in any chat.</p>
-                <a href="https://t.me/voxubot" target="_blank" class="pill-btn pill-btn--accent">
-                    Open in Telegram →
-                </a>
-            </div>
-            <div class="project-card">
-                <h3 class="project-name">Crypto Live Rates</h3>
-                <p class="project-desc">Telegram stickers with live BTC, ETH, GRAM, and other crypto rates, updated every
-                    2 minutes. Share the current price in any chat with one sticker.</p>
-                <a href="https://t.me/addstickers/crypto_rates_by_LiveStickBot" target="_blank" class="pill-btn pill-btn--accent">
-                    Add stickers →
-                </a>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Stack -->
-    <section id="stack" class="stack reveal">
-        <h2 class="section-title">Stack</h2>
-        <div class="stack-grid">
-            <div class="stack-group stagger">
-                <h4>Backend</h4>
-                <ul>
-                    <li>Python</li>
-                    <li>FastAPI</li>
-                    <li>Django</li>
-                </ul>
-            </div>
-            <div class="stack-group stagger">
-                <h4>Frontend</h4>
-                <ul>
-                    <li>React</li>
-                    <li>Next.js</li>
-                    <li>Vite</li>
-                    <li>Tailwind CSS</li>
-                </ul>
-            </div>
-            <div class="stack-group stagger">
-                <h4>AI / LLM</h4>
-                <ul>
-                    <li>OpenAI</li>
-                    <li>Claude</li>
-                    <li>Gemini</li>
-                    <li>Qwen</li>
-                </ul>
-            </div>
-            <div class="stack-group stagger">
-                <h4>Telegram</h4>
-                <ul>
-                    <li>Aiogram</li>
-                    <li>TDLib</li>
-                    <li>MTProto</li>
-                    <li>Mini Apps</li>
-                </ul>
-            </div>
-            <div class="stack-group stagger">
-                <h4>Data</h4>
-                <ul>
-                    <li>MongoDB</li>
-                    <li>Redis</li>
-                    <li>PostgreSQL</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Timeline -->
-    <section id="journey" class="timeline reveal">
-        <h2 class="section-title">Journey</h2>
-        <div class="timeline-list">
-            <div class="timeline-item stagger">
-                <span class="timeline-year">2026</span>
-                <p class="timeline-desc">Developing my own bots and projects that generate significant revenue.</p>
-            </div>
-            <div class="timeline-item stagger">
-                <span class="timeline-year">2025</span>
-                <p class="timeline-desc">Built custom APIs with full authentication and detailed documentation.</p>
-            </div>
-            <div class="timeline-item stagger">
-                <span class="timeline-year">2024</span>
-                <p class="timeline-desc">Created and launched several Telegram bots handling over a thousand requests
-                    daily.</p>
-            </div>
-            <div class="timeline-item stagger">
-                <span class="timeline-year">2023</span>
-                <p class="timeline-desc">Mastered the full Python stack: backend, APIs, databases, and deployment.</p>
-            </div>
-        </div>
-    </section>
+    </main>
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-left">
-                <span class="footer-logo">klaymov</span>
-                <p class="footer-copy">© 2026 klaymov. All rights reserved.</p>
-            </div>
-            <div class="footer-links">
-                <a href="https://t.me/klaymov" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
-                <a href="https://github.com/klaymov" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="mailto:hi@klaymov.com"><i class="fas fa-envelope"></i> Email</a>
-            </div>
+        <p>© 2026 klaymov. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="https://t.me/klaymov" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://github.com/klaymov" target="_blank" rel="noopener">GitHub</a>
+            <a href="mailto:hi@klaymov.com">Email</a>
         </div>
     </footer>
 
-    <script src="js/script.js?v=3.0"></script>
+    <script src="js/script.js?v=4.0"></script>
 </body>
 
 </html>

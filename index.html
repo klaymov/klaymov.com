@@ -4,17 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Projects by klaymov, all live in Telegram: Quicks downloads media from a link, Voxu handles voice and video messages, Crypto Live Rates puts crypto prices in stickers.">
+    <meta name="description" content="Projects by klaymov, all live in Telegram: Quicks downloads media from a link, Voxu handles voice and video messages, Crypto Live Rates puts crypto prices in stickers, Creu AI applies AI filters to photos.">
     <meta name="theme-color" content="#101010">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://klaymov.com/">
     <meta property="og:title" content="klaymov | Projects">
-    <meta property="og:description" content="Quicks, Voxu and Crypto Live Rates: three projects, all live in Telegram.">
+    <meta property="og:description" content="Quicks, Voxu, Crypto Live Rates and Creu AI: four projects, all live in Telegram.">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <title>klaymov | Projects</title>
 
     <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=5.1">
+    <link rel="stylesheet" href="css/style.css?v=5.2">
 </head>
 
 <body>
@@ -33,6 +33,9 @@
         </symbol>
         <symbol id="i-rates" viewBox="0 0 32 32">
             <path d="M4 4h24v16l-8 8H4zM28 20h-8v8M8.5 18l4.5-5 4 3 6.5-7" />
+        </symbol>
+        <symbol id="i-filter" viewBox="0 0 32 32">
+            <path d="M17 6H4v21h24V16M4 22l7-7 6 6 4-4 7 7M24 3c.5 3.5 1.5 4.5 5 5-3.5.5-4.5 1.5-5 5-.5-3.5-1.5-4.5-5-5 3.5-.5 4.5-1.5 5-5z" />
         </symbol>
     </svg>
 
@@ -54,7 +57,7 @@
     <main id="main">
 
         <section class="section projects" id="projects">
-            <h1 class="display">Three projects, all live in Telegram</h1>
+            <h1 class="display">Four projects, all live in Telegram</h1>
             <ul class="cards">
                 <li class="card">
                     <canvas class="screen" data-scene="quicks" aria-hidden="true"></canvas>
@@ -78,6 +81,14 @@
                     <p>Stickers with live BTC, ETH, and GRAM rates, updated every 2 minutes.</p>
                     <a href="https://t.me/addstickers/crypto_rates_by_LiveStickBot" target="_blank" rel="noopener" class="btn btn--primary" aria-label="Crypto Live Rates: add stickers">
                         Add stickers <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg>
+                    </a>
+                </li>
+                <li class="card">
+                    <canvas class="screen" data-scene="creu" aria-hidden="true"></canvas>
+                    <h2 class="card-name"><svg class="icon" aria-hidden="true"><use href="#i-filter" /></svg>Creu AI</h2>
+                    <p>Upload a photo and apply cool AI filters.</p>
+                    <a href="https://t.me/CreuAI" target="_blank" rel="noopener" class="btn btn--primary" aria-label="Creu AI: open in Telegram">
+                        Open in Telegram <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg>
                     </a>
                 </li>
             </ul>
@@ -121,7 +132,7 @@
         </div>
     </footer>
 
-    <script src="js/script.js?v=5.1" defer></script>
+    <script src="js/script.js?v=5.2" defer></script>
 </body>
 
 </html>

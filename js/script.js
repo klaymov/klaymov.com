@@ -46,6 +46,25 @@
             if (below < 0 || (x + y) % 2 !== 0) return 0;
             return Math.max(0, 0.5 - below * 0.03);
         },
+
+        // Photo of a sun over hills; a filter slides across and inverts it
+        creu(x, y, t) {
+            const ax = Math.abs(x + 0.5);
+            const ay = Math.abs(y + 0.5);
+            if (ax > 13 || ay > 11) {
+                // Sparkles around the frame
+                const seed = hash(x * 31 + y * 7);
+                return seed > 0.93 ? 0.7 * Math.abs(Math.sin(t * 1.5 + seed * 400)) : 0;
+            }
+            if (ax > 12 || ay > 10) return 1;
+            if (ax > 11 || ay > 9) return 0;
+            const sun = Math.hypot(x - 5.5, y + 4.5) < 2.7;
+            const hills = y > Math.min(Math.abs(x + 4) - 2, Math.abs(x - 5) + 2);
+            const edge = Math.round(8 * Math.sin(0.25 + t * 1.1));
+            if (x === edge) return 0;
+            const lit = sun || hills;
+            return x < edge ? (lit ? 1 : 0) : (lit ? 0 : 0.6);
+        },
     };
 
     const dot = (g, cx, cy, radius, color) => {
